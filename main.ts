@@ -48,6 +48,7 @@ for (let c = 0; c < 256; c++) {
   if (alpha) LETTER[c] = 1;
 }
 {
+  const n = s.length;
   let pos = 0; // search for '@' from here
   let last = 0; // output is settled up to here
   let parts = null;
@@ -59,14 +60,14 @@ for (let c = 0; c < 256; c++) {
     let end = -1;
     if (start < at) {
       let domEnd = at + 1;
-      while (domEnd < s.length && DOMAIN[s.charCodeAt(domEnd)]) domEnd++;
+      while (domEnd < n && DOMAIN[s.charCodeAt(domEnd)]) domEnd++;
       // Rightmost '.' with at least one domain char before it and
       // at least two letters after it.
       for (let i = domEnd - 3; i >= at + 2; i--) {
         if (s.charCodeAt(i) === 46 && LETTER[s.charCodeAt(i + 1)] &&
             LETTER[s.charCodeAt(i + 2)]) {
           end = i + 3;
-          while (end < s.length && LETTER[s.charCodeAt(end)]) end++;
+          while (end < n && LETTER[s.charCodeAt(end)]) end++;
           break;
         }
       }
